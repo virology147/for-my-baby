@@ -1,0 +1,305 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,80,120,.20),
+    transparent 35%),
+    linear-gradient(
+    160deg,
+    #180003,
+    #2b000d,
+    #3d0011,
+    #200006
+    );
+
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+    width:min(95%,900px);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:0 0 35px rgba(255,0,90,.15);
+
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1{
+
+    font-family:'Cinzel',serif;
+
+    color:white;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+
+}
+
+p{
+
+    color:#ffd5df;
+
+    margin-bottom:30px;
+
+}
+
+.game-board{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,120px);
+
+    gap:18px;
+
+    justify-content:center;
+
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    width:120px;
+
+    height:120px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+
+    transition:transform .6s;
+
+}
+
+.card.flip{
+
+    transform:rotateY(180deg);
+
+}
+
+/* =========================
+   FRONT & BACK
+========================= */
+
+.front,
+.back{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    border-radius:18px;
+
+    backface-visibility:hidden;
+
+    overflow:hidden;
+
+}
+
+.front{
+
+    background:
+    linear-gradient(
+    135deg,
+    #65000a,
+    #a00030
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 0 15px rgba(255,0,90,.25);
+
+}
+
+.front::after{
+
+    content:"❤";
+
+    font-size:42px;
+
+    color:white;
+
+}
+
+.back{
+
+    transform:rotateY(180deg);
+
+    background:white;
+
+}
+
+.back img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+/* =========================
+   MATCHED
+========================= */
+
+.card.matched{
+
+    pointer-events:none;
+
+}
+
+.card.matched .back{
+
+    box-shadow:
+    0 0 20px gold;
+
+}
+
+/* =========================
+   RESTART
+========================= */
+
+#restart{
+
+    margin-top:30px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:#ff4f7d;
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+#restart:hover{
+
+    background:#ff2d67;
+
+    transform:translateY(-3px);
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:700px){
+
+.game-board{
+
+grid-template-columns:repeat(4,80px);
+
+gap:10px;
+
+}
+
+.card{
+
+width:80px;
+
+height:80px;
+
+}
+
+.front::after{
+
+font-size:30px;
+
+}
+
+}
+
+@media(max-width:450px){
+
+.container{
+
+padding:20px;
+
+}
+
+.game-board{
+
+grid-template-columns:repeat(4,70px);
+
+}
+
+.card{
+
+width:70px;
+
+height:70px;
+
+}
+
+.front::after{
+
+font-size:24px;
+
+}
+
+}

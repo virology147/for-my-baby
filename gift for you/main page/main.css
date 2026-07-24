@@ -1,0 +1,154 @@
+*{
+    margin:0;
+    padding:0;
+   
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction: column;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at center,
+    rgba(255,70,110,.25),
+    transparent 35%),
+    #2b000d;
+    color:white;
+}
+
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+}
+
+.container{
+    height:100%;
+    width:90%;
+    max-width:500px;
+
+
+    padding:50px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 0 40px rgba(255,0,90,.15);
+    text-align:center;
+}
+
+.container{
+    animation:fadeUp 3s ease;
+}
+
+@keyframes fadeUp{
+    0%{
+        opacity:0;
+        transform:translateY(40px) scale(0.8);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+
+h1{
+    font-family:'Cinzel',serif;
+    font-size:40px;
+    letter-spacing:6px;
+    margin:15px;
+    text-shadow:0 0 15px rgba(255,120,160,.5);
+}
+
+
+p{
+    color:#f3d8df;
+    margin-bottom:40px;
+}
+
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+
+.card{
+    text-decoration:none;
+    color:white;
+    padding:35px 20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.15);
+    transition:.35s;
+}
+
+
+.card:hover{
+    transform:translateY(-8px);
+    background:#ff0011;
+    box-shadow:0 0 25px rgba(255,79,125,.4);
+}
+
+
+.card span{
+    font-size:45px;
+    display:block;
+    margin:5px;
+}
+
+.card h2{
+    font-size:24px;
+    margin:10px;
+}
+
+
+.card p{
+    margin:0;
+    color:#ffe5ee;
+    font-size:14px;
+}
+
+
+footer{
+    text-align:center;
+    padding:18px;
+    color:#f0c7d1;
+    font-size:14px;
+    border-top:1px solid rgba(255,255,255,.08);
+    background:rgba(0,0,0,.2);
+}
+
+
+
+@media(max-width:768px){
+
+.container{
+    padding:35px 20px;
+}
+
+
+h1{
+    font-size:45px;
+}
+
+}
+
+@media(max-width:480px){
+.menu{
+    grid-template-columns:1fr;
+}
+
+
+h1{
+    font-size:36px;
+}
+
+}

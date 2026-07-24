@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Letter ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,70,110,.25),
+    transparent 35%),
+    #2b000d;
+
+    color:white;
+}
+
+.container{
+
+    width:100%;
+    max-width:850px;
+
+    height:100vh;
+    max-height:700px;
+    min-height:550px;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 0 40px rgba(255,0,90,.15);
+
+    animation:fadeUp 1s ease;
+
+}
+
+.back-btn{
+
+    align-self:flex-start;
+
+    display:inline-block;
+
+    margin-bottom:20px;
+
+    padding:12px 28px;
+
+    text-decoration:none;
+
+    color:white;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#ff4f7d;
+
+    transform:translateY(-3px);
+
+}
+
+h1{
+
+    text-align:center;
+
+    font-family:'Cinzel',serif;
+
+    font-size:48px;
+
+    margin-bottom:10px;
+
+    letter-spacing:3px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#ffd7e0;
+
+    margin-bottom:25px;
+
+}
+
+.letter{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    scroll-behavior:smooth;
+
+}
+
+#typing{
+
+    font-family:'Great Vibes',cursive;
+
+    white-space:pre-wrap;
+
+    line-height:2;
+
+    color:#f8dbe3;
+
+    font-size:34px;
+
+    letter-spacing:1px;
+
+    font-weight:400;
+
+}
+
+
+.signature{
+
+    display:none;
+
+    margin-top:35px;
+
+    text-align:right;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:46px;
+
+    color:#ffb8cb;
+
+}
+
+/* Scrollbar */
+
+.letter::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.letter::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.letter::-webkit-scrollbar-thumb{
+
+    background:#ff4f7d;
+
+    border-radius:20px;
+
+}
+
+.letter::-webkit-scrollbar-thumb:hover{
+
+    background:#ff7da5;
+
+}
+
+footer{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:#f0c7d1;
+
+    font-size:14px;
+
+}
+
+@media(max-width:768px){
+
+#typing{
+
+    font-size:26px;
+
+    line-height:1.8;
+
+}
+
+.signature{
+
+    font-size:38px;
+
+}
+h1{
+
+    font-size:36px;
+
+}
+}
+
+.letter{
+
+    padding:20px;
+
+}
+
+#typing{
+
+    font-size:15px;
+
+}
+
+.signature{
+
+    font-size:28px;
+
+}
+
+.fade-char{
+    opacity:0;
+    animation:fadeLetter .35s ease forwards;
+}
+
+@keyframes fadeLetter{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+        filter:blur(4px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+        filter:blur(0);
+    }
+}
+
+.cursor{
+    display:inline-block;
+    color:#ffb8cb;
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+footer{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    color:#f0c7d1;
+
+    font-size:14px;
+
+}
+
+@media(max-width:768px){
+
+.container{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:36px;
+
+}
+
+#typing{
+
+font-size:20px;
+
+}
+
+.signature{
+
+font-size:28px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="/main page/main.html" class="back-btn">
+← Back
+</a>
+
+<h1>💌 My Letter</h1>
+
+<p class="subtitle">
+Written with all my heart.
+</p>
+
+<div class="letter">
+
+<p id="typing"></p>
+
+<div class="signature" id="signature">
+With all my love,<br>
+Cris ❤️
+</div>
+
+</div>
+
+<footer>
+© 2026 • Made with ❤️ by Cris, especially for Jasmin.
+</footer>
+
+</div>
+
+<script>
+const message = `Happy 20th Monthsary, My Baby ❤️
+
+To my dearest Jasmin,
+
+It's amazing to think that we've already spent 20 wonderful months together. Every day with you has become a special part of my life, and I thank God for giving me someone as kind, loving, and understanding as you.
+
+I also want to sincerely apologize. I'm sorry if I've been rarely sending you messages lately. I know I haven't been as present as I should be, and I understand if it made you feel like I wasn't giving you enough attention. Please know that it was never because my feelings changed. No matter how busy or tired I get, my heart has always belonged to you.
+
+Distance, time, or silence could never change the way I feel about you. I still think about you, pray for you, and smile whenever you come to my mind. You are still my favorite person, my comfort, and the one I want to keep choosing every single day.
+
+Thank you for staying with me through the good days and the difficult ones. Thank you for your patience, your love, and for believing in us. I appreciate everything you do, even the little things that make my life brighter.
+
+As we celebrate our 20th monthsary, I want you to know that I still love you just as much—if not more—than the day we became "us." I promise to do better, to make more time for you, and to remind you every chance I get how important you are to me.
+
+No matter what happens, I will always love you with all my heart.
+
+Happy 20th Monthsary, my babyy. Here's to more memories, more laughter, more adventures, and many more months and years together.
+
+Forever yours,
+
+Cris ❤️`;
+
+const typing = document.getElementById("typing");
+const signature = document.getElementById("signature");
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i >= message.length){
+
+        const cursor = document.querySelector(".cursor");
+        if(cursor) cursor.remove();
+
+        signature.style.display = "block";
+        signature.style.animation = "fadeLetter .8s ease forwards";
+        return;
+
+    }
+
+    const char = message[i];
+
+    if(char === "\n"){
+
+        typing.appendChild(document.createElement("br"));
+
+    }else{
+
+        const span = document.createElement("span");
+        span.className = "fade-char";
+        span.textContent = char;
+
+        const cursor = document.querySelector(".cursor");
+        if(cursor) cursor.remove();
+
+        typing.appendChild(span);
+
+    }
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    cursor.textContent = "";
+    typing.appendChild(cursor);
+
+    i++;
+
+    setTimeout(typeWriter,60);
+
+}
+
+window.onload = typeWriter;
+</script>
+
+</body>
+</html>

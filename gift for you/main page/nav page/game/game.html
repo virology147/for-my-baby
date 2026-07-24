@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Games ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cinzel:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(
+            circle at center,
+            rgba(255, 70, 110, 0.25),
+            transparent 35%
+          ),
+          #2b000d;
+        color: white;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 850px;
+
+        padding: 50px;
+
+        border-radius: 25px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        backdrop-filter: blur(12px);
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        box-shadow: 0 0 40px rgba(255, 0, 90, 0.15);
+
+        text-align: center;
+      }
+
+      h1 {
+        font-family: "Cinzel", serif;
+
+        font-size: 55px;
+
+        margin-bottom: 15px;
+
+        letter-spacing: 5px;
+      }
+
+      .subtitle {
+        color: #f5d8df;
+
+        margin-bottom: 40px;
+      }
+
+      .menu {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+        gap: 20px;
+      }
+
+      .card {
+        text-decoration: none;
+
+        color: white;
+
+        padding: 35px 20px;
+
+        border-radius: 20px;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        transition: 0.35s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+
+        background: #ff4f7d;
+
+        box-shadow: 0 0 20px rgba(255, 79, 125, 0.4);
+      }
+
+      .card span {
+        font-size: 45px;
+
+        display: block;
+
+        margin-bottom: 15px;
+      }
+
+      .card h2 {
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        font-size: 14px;
+
+        color: #ffe5ee;
+      }
+
+      .back {
+        display: inline-block;
+
+        margin-top: 35px;
+
+        padding: 12px 30px;
+
+        text-decoration: none;
+
+        color: white;
+
+        border: 2px solid white;
+
+        border-radius: 50px;
+
+        transition: 0.3s;
+      }
+
+      .back:hover {
+        background: #ff4f7d;
+      }
+
+      footer {
+        text-align: center;
+
+        padding: 18px;
+
+        color: #f0c7d1;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      @media (max-width: 768px) {
+        .menu {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          padding: 35px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <div class="container">
+        <h1>Games ❤️</h1>
+
+        <p class="subtitle">Let's have some fun together!</p>
+
+        <div class="menu">
+          <a href="game assets\maching image\matching-image.html" class="card">
+            <span>🧩</span>
+
+            <h2>Matching Image</h2>
+
+            <p>Find the matching cards and test your memory.</p>
+          </a>
+
+          <a href="./game assets/match-maker.html" class="card">
+            <span>💕</span>
+
+            <h2>Love Match Maker</h2>
+
+            <p>See how perfect we are together.</p>
+          </a>
+
+          <a href="./game assets/tictactoe.html" class="card">
+            <span>⭕❌</span>
+
+            <h2>Tic-Tac-Toe</h2>
+
+            <p>Challenge me in a game of Tic-Tac-Toe.</p>
+          </a>
+        </div>
+
+        <a href="/main page/main.html" class="back"> ← Back </a>
+      </div>
+    </main>
+
+    <footer>© 2026 • Made with ❤️ by Cris, especially for Jasmin.</footer>
+  </body>
+</html>
+
+

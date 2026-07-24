@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>formybaby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,90,140,.18),
+    transparent 35%),
+
+    linear-gradient(
+    160deg,
+    #180003,
+    #2b000d,
+    #430013,
+    #220006
+    );
+
+}
+  </style>
+</head>
+
+<body>
+  
+  <canvas id="c"></canvas>
+  
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+// =========================
+// SETTINGS
+// =========================
+
+const TEXT = "I Love You Baby";
+const NAME = "JASMIN";
+
+const TOTAL = 90;
+const SCALE = 15;
+
+let angle = 0;
+let pulse = 0;
+
+let progress = 0;
+let finished = false;
+let wait = 0;
+
+// =========================
+// HEART FORMULA
+// =========================
+
+function heartX(t){
+    return 16 * Math.pow(Math.sin(t),3);
+}
+
+function heartY(t){
+    return 13*Math.cos(t)
+        -5*Math.cos(2*t)
+        -2*Math.cos(3*t)
+        -Math.cos(4*t);
+}
+
+// =========================
+// DRAW
+// =========================
+
+function draw(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    const size = SCALE + Math.sin(pulse) * 0.5;
+
+    // =========================
+    // HEART TEXT
+    // =========================
+
+    ctx.save();
+
+    ctx.font = "700 16px Cinzel";
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#ffd9e6";
+
+    ctx.shadowColor = "#ff7aa8";
+    ctx.shadowBlur = 18;
+
+    for(let i=0;i<TOTAL;i++){
+
+        const t = (i/TOTAL) * Math.PI * 2 + angle;
+
+        const targetX = heartX(t) * size;
+        const targetY = -heartY(t) * size;
+
+        let x;
+        let y;
+
+        if(!finished){
+
+            x = targetX * progress;
+            y = targetY * progress;
+
+        }else{
+
+            x = targetX;
+            y = targetY;
+
+        }
+
+        ctx.fillText(TEXT, cx + x, cy + y);
+
+    }
+
+    ctx.restore();
+
+    // =========================
+    // CENTER NAME
+    // =========================
+
+    ctx.save();
+
+    const nameScale = 1 + Math.sin(pulse) * 0.03;
+
+    ctx.translate(cx, cy);
+
+    ctx.scale(nameScale, nameScale);
+
+    ctx.font = "700 56px Cinzel";
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#fffafc";
+
+    ctx.shadowColor = "#ff7aa8";
+    ctx.shadowBlur = 35;
+
+    ctx.fillText(NAME,0,0);
+
+    ctx.restore();
+
+    // =========================
+    // INTRO
+    // =========================
+
+    if(!finished){
+
+        if(progress < 1){
+
+            progress += 0.008;
+
+        }else{
+
+            wait++;
+
+            if(wait > 90){
+
+                finished = true;
+
+            }
+
+        }
+
+    }
+
+    // Heartbeat
+    pulse += 0.02;
+
+    // Slow rotation
+    if(finished){
+
+        angle += 0.003;
+
+    }
+
+    requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>>
+  
+</body>
+
+</html>

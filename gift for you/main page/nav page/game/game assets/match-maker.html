@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Match Calculator ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,70,110,.25),
+    transparent 35%),
+    #2b000d;
+
+    color:white;
+}
+
+.container{
+
+    width:100%;
+    max-width:530px;
+
+    padding:40px 30px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 0 40px rgba(255,0,90,.15);
+
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    margin-bottom:25px;
+
+    padding:12px 28px;
+
+    text-decoration:none;
+
+    color:white;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#ff4f7d;
+
+    transform:translateY(-3px);
+
+}
+
+h1{
+
+    font-family:'Cinzel',serif;
+
+    font-size:40px;
+
+    margin-bottom:25px;
+
+    letter-spacing:2px;
+
+    text-shadow:0 0 12px rgba(255,120,160,.5);
+
+}
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:12px 0;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input::placeholder{
+
+    color:#f3d8df;
+
+}
+
+input:focus{
+
+    border-color:#ff4f7d;
+
+    box-shadow:0 0 15px rgba(255,79,125,.3);
+
+}
+
+button{
+
+
+
+    margin-top:18px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#65000a;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#4b0006;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 20px rgba(255,79,125,.4);
+
+}
+
+#result{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#ffd7e0;
+
+    line-height:1.8;
+
+}
+
+.bar{
+
+    width:100%;
+
+    height:18px;
+
+    margin-top:20px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.fill{
+
+    width:0;
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:linear-gradient(90deg,#ff4f7d,#ff9fbe);
+
+    transition:1s ease;
+
+    box-shadow:0 0 15px rgba(255,79,125,.4);
+
+}
+
+.button {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+footer{
+
+    margin-top:30px;
+
+    color:#f3d8df;
+
+    font-size:13px;
+
+}
+
+@media(max-width:480px){
+
+.container{
+
+    padding:30px 20px;
+
+}
+
+h1{
+
+    font-size:32px;
+
+}
+
+#result{
+
+    font-size:18px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Love Match ❤️</h1>
+
+<input
+type="text"
+id="name1"
+placeholder="Your Name">
+
+<input
+type="text"
+id="name2"
+placeholder="Partner's Name">
+
+<div class="buttn">
+
+    <a href="../game.html" class="back-btn">← Back</a>
+
+<button onclick="calculateLove()">
+Calculate Love ❤️
+</button>
+
+</div>
+
+<div id="result"></div>
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+<footer>
+© 2026 • Made with ❤️ by Cris, especially for Jasmin.
+</footer>
+
+</div>
+
+<script>
+
+function calculateLove(){
+
+const name1=document.getElementById("name1").value.trim();
+const name2=document.getElementById("name2").value.trim();
+
+if(name1===""||name2===""){
+
+alert("Please enter both names ❤️");
+
+return;
+
+}
+
+// Special case
+if(
+(name1.toLowerCase()==="cris" && name2.toLowerCase()==="jasmin") ||
+(name1.toLowerCase()==="jasmin" && name2.toLowerCase()==="cris")
+){
+
+showResult(100,"💖 Soulmates Forever! 💍");
+return;
+
+}
+
+const text=(name1+name2).toLowerCase();
+
+let total=0;
+
+for(let i=0;i<text.length;i++){
+
+total+=text.charCodeAt(i);
+
+}
+
+const percent=(total*7)%101;
+
+let message="";
+
+if(percent>=90){
+
+message="💖 Soulmates!";
+
+}else if(percent>=70){
+
+message="😍 Great Match!";
+
+}else if(percent>=50){
+
+message="😊 Pretty Good!";
+
+}else if(percent>=30){
+
+message="🙂 Needs Some Work!";
+
+}else{
+
+message="😂 Better as Friends!";
+
+}
+
+showResult(percent,message);
+
+}
+
+function showResult(percent,message){
+
+document.getElementById("result").innerHTML=
+
+`${document.getElementById("name1").value}
+❤️
+${document.getElementById("name2").value}
+
+<br><br>
+
+${percent}%<br>
+
+${message}`;
+
+document.getElementById("fill").style.width=percent+"%";
+
+}
+
+</script>
+
+</body>
+</html>
